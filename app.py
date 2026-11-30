@@ -40,3 +40,12 @@ if st.session_state.data:
     st.bar_chart(df.groupby("Category")["Amount"].sum())
     st.subheader("📋 Naa List")
     st.dataframe(df, use_container_width=True)
+    st.divider()
+st.subheader("📥 Download / Clear")
+if st.session_state.data:
+    df2 = pd.DataFrame(st.session_state.data)
+    csv = df2.to_csv(index=False)
+    st.download_button("Download as CSV", csv, "my_expenses.csv", "text/csv")
+    if st.button("Clear All Data"):
+        st.session_state.data = []
+        st.rerun()
